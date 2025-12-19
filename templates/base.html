@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}ChurnGuard{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    {% block head %}{% endblock %}
+</head>
+<body>
+    <header>
+        <nav class="nav">
+            <div class="container nav-inner">
+                <a class="brand" href="/">ChurnGuard</a>
+                <ul class="nav-links">
+                    <li><a href="/">Home</a></li>
+                    <li><a href="{{ url_for('predict') }}">Prediksi</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+    <footer class="container meta" style="margin-top:18px;padding-top:12px;border-top:1px solid #eef2ff;">
+        <p class="muted">ChurnGuard &copy; 2025</p>
+    </footer>
+</body>
+</html>

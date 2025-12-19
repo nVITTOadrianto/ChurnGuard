@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Hasil Prediksi - ChurnGuard{% endblock %}
+
+{% block content %}
+<h1>Hasil Prediksi</h1>
+
+<p><strong>Prediksi Churn:</strong> {{ prediction }}</p>
+{% if proba is not none %}
+    <p><strong>Probabilitas (perkiraan):</strong> {{ "{:.2%}".format(proba) }}</p>
+{% endif %}
+
+<h3>Data Input</h3>
+<table border="1" cellpadding="6" cellspacing="0">
+    <thead>
+        <tr><th>Fitur</th><th>Nilai</th></tr>
+    </thead>
+    <tbody>
+    {% for k, v in inputs.items() %}
+        <tr><td>{{ k }}</td><td>{{ v }}</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+<p><a href="{{ url_for('predict') }}">Kembali ke form prediksi</a></p>
+
+{% endblock %}

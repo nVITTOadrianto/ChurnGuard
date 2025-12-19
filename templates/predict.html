@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Predict Churn - ChurnGuard{% endblock %}
+
+{% block content %}
+<h1>Prediksi Churn</h1>
+<form method="post" action="{{ url_for('predict') }}">
+	<div>
+		{% for feat, info in feature_meta.items() %}
+			<div style="margin-bottom:12px;">
+				<label for="{{ feat }}"><strong>{{ feat }}</strong></label>
+				{% if info.type == 'numeric' %}
+					<input type="number" step="any" id="{{ feat }}" name="{{ feat }}" value="{{ info.default }}" />
+				{% elif info.type == 'categorical' and info.options %}
+					<select id="{{ feat }}" name="{{ feat }}">
+						{% for opt in info.options %}
+							<option value="{{ opt }}" {% if opt == info.default %}selected{% endif %}>{{ opt }}</option>
+						{% endfor %}
+					</select>
+				{% else %}
+					<input type="text" id="{{ feat }}" name="{{ feat }}" value="{{ info.default }}" />
+				{% endif %}
+			</div>
+		{% endfor %}
+	</div>
+	<button type="submit">Submit dan Prediksi</button>
+</form>
+
+{% endblock %}
